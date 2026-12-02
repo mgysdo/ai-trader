@@ -153,7 +153,7 @@ TP/stop on fill, so no laptop is needed) and moving the stop up above break-even
 (1) Pick the limit-buy level from structure (range floor, EMA retest), then
 **don't move it up** while price runs away. The 57,500 → 59,400 → 60,400
 re-pricing chased a failed 4h breakout, and the order filled on the first dip
-before the reversal (0.00061 @ 60,400, TP 62,100 / stop 59,500; result: pending).
+before the reversal (0.00061 @ 60,400, TP 62,100 / stop 59,500; stopped 12-02 22:10 at 59,500, −$0.55 + ~$0.05 BNB fees).
 A missed fill costs $0.
 (2) A TP above resistance that keeps rejecting isn't worth its paper R:R. Put the
 TP just under the ceiling (e.g. ~61.3k under 61.5–62.2k), and weigh how likely
