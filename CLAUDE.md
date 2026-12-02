@@ -149,6 +149,18 @@ consistent with the backtests. The allocator stayed in cash throughout.
 Helpers that worked: `place_entry.py --buy-limit` (an OTOCO, where Binance attaches the
 TP/stop on fill, so no laptop is needed) and moving the stop up above break-even once in profit.
 
+**Manual-trade rules learned from the live trades (2026-11-27 → 12-02):**
+(1) Pick the limit-buy level from structure (range floor, EMA retest), then
+**don't move it up** while price runs away. The 57,500 → 59,400 → 60,400
+re-pricing chased a failed 4h breakout, and the order filled on the first dip
+before the reversal (0.00061 @ 60,400, TP 62,100 / stop 59,500; result: pending).
+A missed fill costs $0.
+(2) A TP above resistance that keeps rejecting isn't worth its paper R:R. Put the
+TP just under the ceiling (e.g. ~61.3k under 61.5–62.2k), and weigh how likely
+each side is to be hit, not just how far away it is.
+(3) Below the daily SMA100, 4h "breakouts" on volume still failed within hours
+(61k, twice). That's the live version of the watcher-v2 OOS failure below.
+
 **Watcher v2 4h checklist backtested (2026-11-22) — FAILS OOS, never automate.**
 Fresh signal (4h close>EMA20, RSI>50, confirmed higher low w=2) → long next
 open, stop under swing low, fees 0.075%/side, 2018-05→2026-11 4h, 70/30 split,
