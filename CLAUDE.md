@@ -160,6 +160,15 @@ TP just under the ceiling (e.g. ~61.3k under 61.5–62.2k), and weigh how likely
 each side is to be hit, not just how far away it is.
 (3) Below the daily SMA100, 4h "breakouts" on volume still failed within hours
 (61k, twice). That's the live version of the watcher-v2 OOS failure below.
+(4) **Rule: no manual long trades while the daily close is below the SMA100.** Wait for a
+daily close back above the latest resistance band, or for the allocator's own entry. Live
+result: dip-buys below the SMA100 lost 5 of 6 times. Trade 6 was the 12-03 crash (BTC
+59.4k → 50,855, about $1.8–2B liquidated, below the ~52.9k realized price). Its retest
+OTOCO, 0.0005 @ 51,900 with TP 55,700 under the 55.9–56k ceiling and stop 50,600,
+filled 12-04 and was stopped the same day at 50,600 (−$0.65 + fees) when the crash low
+broke (50,192). "Crash lows get retested" was true, but the retest didn't hold.
+Manual total 38.68 → 36.49 USDT (about −5.6%, 1W/5L), while the allocator sat in cash at
+$0 loss. Every stop worked. The problem is the setup, not the execution.
 
 **Watcher v2 4h checklist backtested (2026-11-22) — FAILS OOS, never automate.**
 Fresh signal (4h close>EMA20, RSI>50, confirmed higher low w=2) → long next
