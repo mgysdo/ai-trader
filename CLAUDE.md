@@ -35,6 +35,9 @@ deposits over time. Do not entertain $/day targets on small capital.
     Dry run by default.
   - [scripts/place_oco.py](scripts/place_oco.py): protective OCO sell (TP +
     stop-limit) on BTC already held.
+  - [scripts/place_limit_buys.py](scripts/place_limit_buys.py): plain LIMIT
+    buys (`PRICE:QTY ...`, no stop/TP) for long-term DCA, not trades. Refuses
+    prices more than 0.3% above the market. Dry run by default.
   - [scripts/watch_bullish.py](scripts/watch_bullish.py): read-only 4h
     trend-turn alert (failed its backtest, so it's an alert-to-look tool only).
     `--no-telegram` = exit on alert, for Claude Code background tasks + mobile push
@@ -242,6 +245,14 @@ of a full pause instead.
 withdrawn; 38.68 USDT deposited to Binance Spot. "Use BNB to pay fees" is ON
 (spot 0.075%/side). User started trading manually on Binance Spot (browser) —
 Claude may analyse charts and compute order values but never places orders.
+
+**Long-term DCA hold (started 2026-12-05). This is separate from manual trading and rule (4).**
+After the 12-04 flash crash to 42,000 (≈$3.6–4B liquidated, lowest since early 2024),
+the user chose to put the whole manual balance (36.49 USDT) into a no-stop hold in three
+LIMIT buys: 0.00027 @ 44,400 (filled 44,309.83, 11.96 USDT), 0.00030 @ 40,000 and
+0.00032 @ 37,000. Plan: if 2 and 3 are still unfilled by about Dec 11–14 (after FOMC/CPI),
+cancel them and buy at market in 1–2 parts. Hold until the allocator flips long
+(about 78k) or 12+ months. No stop and no panic sell: −20…−30% on paper is expected.
 
 ## Agreed gates to live trading (in order)
 
