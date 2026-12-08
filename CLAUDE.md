@@ -249,8 +249,8 @@ Claude may analyse charts and compute order values but never places orders.
 **Long-term DCA hold (started 2026-12-05). This is separate from manual trading and rule (4).**
 After the 12-04 flash crash to 42,000 (≈$3.6–4B liquidated, lowest since early 2024),
 the user chose to put the whole manual balance (36.49 USDT) into a no-stop hold in three
-LIMIT buys: 0.00027 @ 44,400 (filled 44,309.83, 11.96 USDT), 0.00030 @ 40,000 and
-0.00032 @ 37,000. Plan: if 2 and 3 are still unfilled by about Dec 11–14 (after FOMC/CPI),
+LIMIT buys: 0.00027 @ 44,400 (filled 44,309.83, 11.96 USDT), 0.00030 @ 40,000 (moved 12-08 to
+0.00027 @ 45,000, the 4h breakout base and Dec 4 close) and 0.00032 @ 37,000. Plan: if 2 and 3 are still unfilled by about Dec 11–14 (after FOMC/CPI),
 cancel them and buy at market in 1–2 parts. Hold until the allocator flips long
 (about 78k) or 12+ months. No stop and no panic sell: −20…−30% on paper is expected.
 
