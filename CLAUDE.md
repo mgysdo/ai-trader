@@ -295,5 +295,10 @@ cancel them and buy at market in 1–2 parts. Hold until the allocator flips lon
   keys should be rotated and the file untracked (git rm --cached).** Never
   print or commit secrets.
 - Public Binance endpoints need no keys — paper mode runs without secrets.
+- **ISP DNS block (2026-12-06):** the user's Malaysian ISP DNS (1.9.1.9 / 202.188.x)
+  resolves `api.binance.com` to a dead IP (175.139.142.25), so every script and watcher
+  times out while the rest of the internet works. The user switched the Mac's DNS to
+  1.1.1.1 / 8.8.8.8. If Binance calls time out again, check `dig +short api.binance.com`
+  first. `data-api.binance.vision` (public market data only) stayed reachable.
 - Any new strategy idea goes through the gauntlet before touching the bot:
   real data → train/test split → profitable OOS (PF > ~1.3) → paper → live.
