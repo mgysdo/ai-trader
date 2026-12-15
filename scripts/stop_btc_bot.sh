@@ -25,8 +25,8 @@ fi
 
 rm -f "$PID_FILE"
 
-mapfile -t EXTRA_PIDS < <(pgrep -f "$PROC_PATTERN" || true)
-for extra_pid in "${EXTRA_PIDS[@]}"; do
+# No mapfile/arrays here: macOS ships bash 3.2.
+for extra_pid in $(pgrep -f "$PROC_PATTERN" || true); do
   if kill -0 "$extra_pid" 2>/dev/null; then
     kill "$extra_pid"
     echo "BTC bot stopped (pattern match). PID=$extra_pid"

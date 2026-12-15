@@ -26,6 +26,9 @@ deposits over time. Do not entertain $/day targets on small capital.
   `data/*.csv`. e.g. `--interval 1d --months 108`.
 - `data/BTCUSDT_1d.csv` — daily history 2017→2026 used by trend_daily.py.
 - `scripts/botctl.sh` — start|stop|restart|status|logs for the bot.
+  Running on the user's Mac in PAPER mode since 2026-12-15 (no VPS, zero cost). Telegram is
+  blanked in start_btc_bot.sh; alerts go in Claude chat. Needs a manual start after a reboot.
+  Before going live: a live SELL sells ALL BTC in the account, including the long-term hold.
 - Manual-trading helpers. The **user** runs every `--confirm`/`--cancel`; Claude
   only runs dry runs and read-only checks:
   - [scripts/place_entry.py](scripts/place_entry.py): stop-limit BUY, then it
@@ -58,6 +61,28 @@ tested: 2% halves switch count, keeps returns → chosen config SMA100+2%
 2022: −50% vs −64%; 2026 YTD: −4.8% vs −28.5%). Expect ~2–4%/month **average**
 but lumpy: only ~35–42% of months positive, historical drawdowns −50%+.
 The #1 risk is abandoning the system mid-drawdown, not the code.
+
+**Monthly deposits: DCA vs allocator vs 50/50 (tested 2026-12-15).** $100/month,
+2017-12 → 2026-12-14, signal at the close, trade at the next open, 0.125%/side, idle cash earns 0%:
+
+| | Final / paid in | Money-weighted return/yr | Max DD (time-weighted) |
+|---|---|---|---|
+| DCA (buy monthly, never sell) | 2.8x | 22% | −83% |
+| Allocator (deposits wait in USDT until long) | 11.1x | 51% | −68% |
+| 50/50 | 7.0x | 41% | −74% |
+
+Allocator also won to the Oct-2025 top (14.0x vs 8.5x), in both halves (5.6x vs 3.2x; 1.9x
+vs 1.05x), in 79% of rolling 3y and 98% of 5y windows (overlapping), and for all 24 SMA
+50–200 / band 0–3% settings (3.6–10.7x vs DCA 2.7x, from 2018-04). SMA100+2% is the best
+band in its row, so expect less than 11x. Caveats: mostly in-sample, one asset, few cycles.
+**Implication: new deposits wait in USDT for the allocator's BUY. Don't DCA below the SMA100.**
+
+**Already holding far below the SMA100: hold or switch? (tested 2026-12-15, BTC 37% below.)**
+On the 64–72 past days ≥35% below (only 5 earlier episodes), selling to follow the allocator
+vs holding was about even: it won 56% of the time after 1y, 30% after 2y, 50% after 3y. It did
+soften the worst case (1y 0.65x vs 0.50x; 2y 1.16x vs 0.78x). So there's no return case for
+selling this deep, only a risk case. **Plan for the 0.00079 BTC: keep it, add nothing below the
+SMA100, and from the allocator's next BUY treat it as allocator money (sell on its next SELL).**
 
 ## Graveyard — tested and conclusively dead (2026-07-14). Do NOT revisit.
 
@@ -253,6 +278,11 @@ LIMIT buys: 0.00027 @ 44,400 (filled 44,309.83, 11.96 USDT), 0.00030 @ 40,000 (m
 0.00027 @ 45,000, the 4h breakout base and Dec 4 close) and 0.00032 @ 37,000. Plan: if 2 and 3 are still unfilled by about Dec 11–14 (after FOMC/CPI),
 cancel them and buy at market in 1–2 parts. Hold until the allocator flips long
 (about 78k) or 12+ months. No stop and no panic sell: −20…−30% on paper is expected.
+12-13 fallback: 37k cancelled (BTC ranged 45.6–51k after FOMC), bought 0.00025 at
+48,457.08 (12.11 USDT), so the hold is 0.00052 BTC at an average of about 46.3k. The 45k
+buy filled 12-15. **Plan complete: 0.00079 BTC, average ~45,860 (36.23 USDT); no open orders.**
+Exit rule replaced 12-15: not "12+ months" but the allocator's next SELL after its next BUY
+(see the hold-or-switch test above).
 
 ## Agreed gates to live trading (in order)
 

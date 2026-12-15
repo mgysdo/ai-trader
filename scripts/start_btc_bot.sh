@@ -25,7 +25,8 @@ if pgrep -f "$PROC_PATTERN" >/dev/null 2>&1; then
 fi
 
 cd "$ROOT_DIR"
-nohup "$VENV_PYTHON" main.py >"$LOG_FILE" 2>&1 &
+# Telegram off (user wants alerts in Claude chat). Empty vars win over .env.
+TELEGRAM_BOT_TOKEN="" TELEGRAM_CHAT_ID="" nohup "$VENV_PYTHON" main.py >"$LOG_FILE" 2>&1 &
 echo $! > "$PID_FILE"
 
 echo "BTC bot started. PID=$(cat "$PID_FILE")"
